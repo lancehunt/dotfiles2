@@ -1,0 +1,3 @@
+# Linux only (see .chezmoiignore): on macOS, chezmoi comes from the Brewfile
+[tools]
+chezmoi = "latest"

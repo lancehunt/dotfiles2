@@ -1,0 +1,12 @@
+{{ if eq .chezmoi.os "darwin" -}}
+.config/mise/conf.d/linux.toml
+{{ else -}}
+# macOS-only files
+.Brewfile
+.macos
+.config/iterm2
+.local/bin/macos-diff
+.local/bin/macos-snapshot
+.local/bin/update-claude-credentials
+Library
+{{ end -}}
