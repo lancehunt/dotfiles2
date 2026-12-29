@@ -1,3 +1,13 @@
-# Linux only (see .chezmoiignore): on macOS, chezmoi comes from the Brewfile
+# Linux only (see .chezmoiignore): on macOS, these come from the Brewfile
 [tools]
+atuin = "latest"
+bat = "latest"
 chezmoi = "latest"
+delta = "latest"
+eza = "latest"
+fzf = "latest"
+"github:walles/moor" = "latest"
+"pipx:thefuck" = { version = "latest", uvx_args = "--python 3.11" }
+rtk = "1.1.0" # 1.2.0+ crashes on CPUs without AVX2
+starship = "latest"
+zoxide = "latest"

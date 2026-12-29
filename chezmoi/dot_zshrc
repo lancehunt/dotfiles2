@@ -5,6 +5,8 @@
 # Path
 ##############################################################################
 export PATH=$PATH:~/.local/bin
+# Linux gets these tools from mise, which is only activated further down
+[[ "$OSTYPE" == linux* ]] && export PATH="$HOME/.local/share/mise/shims:$PATH"
 export LESS=FRX
 export EDITOR=vim
 
