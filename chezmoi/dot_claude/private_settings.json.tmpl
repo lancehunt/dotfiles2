@@ -20,6 +20,7 @@
   },
   "model": "opus",
   "hooks": {
+{{- if eq .chezmoi.os "darwin" }}
     "Stop": [
       {
         "hooks": [
@@ -40,7 +41,9 @@
         ]
       }
     ],
+{{- end }}
     "PreToolUse": [
+{{- if or (eq .chezmoi.os "darwin") (lookPath "rtk") }}
       {
         "matcher": "Bash",
         "hooks": [
@@ -50,6 +53,7 @@
           }
         ]
       },
+{{- end }}
       {
         "matcher": "Bash(git commit:*)",
         "hooks": [
@@ -82,7 +86,7 @@
     "sentry@claude-plugins-official": false,
     "stripe@claude-plugins-official": false,
     "discord@claude-plugins-official": false,
-    "imessage@claude-plugins-official": true,
+    "imessage@claude-plugins-official": {{ eq .chezmoi.os "darwin" }},
     "pinecone@claude-plugins-official": false,
     "swift-lsp@claude-plugins-official": false,
     "agent-skills@addy-agent-skills": true,

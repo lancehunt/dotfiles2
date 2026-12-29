@@ -72,9 +72,9 @@ up = "!git remote update -p; git merge --ff-only @{u}"
 	whitespace = fix
 
 [core]
-
+{{ if or (eq .chezmoi.os "darwin") (lookPath "delta") }}
     pager = delta
-
+{{ end }}
 	# Use custom `.gitignore` and `.gitattributes`
 	excludesfile = ~/.global_gitignore
 	attributesfile = ~/.global_gitattributes
@@ -90,7 +90,9 @@ up = "!git remote update -p; git merge --ff-only @{u}"
 				precomposeunicode = false
 
 [interactive]
+{{- if or (eq .chezmoi.os "darwin") (lookPath "delta") }}
     diffFilter = delta --color-only
+{{- end }}
 [add.interactive]
     useBuiltin = false # required for git 2.37.0
 
@@ -183,18 +185,24 @@ up = "!git remote update -p; git merge --ff-only @{u}"
 [mergetool]
 	keepBackup = false
 [init]
+{{- if eq .chezmoi.os "darwin" }}
 	templatedir = /Users/lhunt/.git-templates
+{{- end }}
 	defaultBranch = main
 [user]
 	name = Lance Hunt
 	email = lancehunt@gmail.com
+{{- $gh := "/opt/homebrew/bin/gh" }}
+{{- if ne .chezmoi.os "darwin" }}{{ $gh = lookPath "gh" }}{{ end }}
+{{- if $gh }}
 [credential "https://github.com"]
 	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !{{ $gh }} auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !{{ $gh }} auth git-credential
 	email = lancehunt@gmail.com
+{{- end }}
 [merge "json"]
 	driver = git-json-merge %A %O %B
 	name = custom merge driver for json files

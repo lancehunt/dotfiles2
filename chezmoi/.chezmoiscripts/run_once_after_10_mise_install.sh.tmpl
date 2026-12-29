@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+# Mise install
+{{ if ne .chezmoi.os "darwin" -}}
+# Rerun when this changes: {{ include "dot_config/mise/conf.d/linux.toml" | sha256sum }}
+{{ end -}}
+~/.local/bin/mise install
