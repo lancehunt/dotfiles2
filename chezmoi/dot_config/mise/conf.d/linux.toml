@@ -1,5 +1,6 @@
 # Linux only (see .chezmoiignore): on macOS, these come from the Brewfile
 [tools]
+age = "latest" # secret-* in .aliases
 atuin = "latest"
 bat = "latest"
 chezmoi = "latest"
