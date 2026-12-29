@@ -1,5 +1,6 @@
 {{ if eq .chezmoi.os "darwin" -}}
 .config/mise/conf.d/linux.toml
+.config/starship.toml
 {{ else -}}
 # macOS-only files
 .Brewfile
